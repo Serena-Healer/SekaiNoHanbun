@@ -1,0 +1,62 @@
+package scellena.sekai_hanbun.client.gui;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import scellena.sekai_hanbun.client.util.GuiUtils;
+import scellena.sekai_hanbun.data.player.PlayerCapabilityProvider;
+import scellena.sekai_hanbun.data.player.PlayerDataHandler;
+
+/**
+ * 会話メッセージボックス
+ */
+public class Dialogue extends GameGuiComponent {
+
+    final int width = 240;
+
+    public Dialogue() {
+        super(240, 40, 0, -40);
+        xScaling = 0.5;
+        yScaling = 1.0;
+    }
+
+    @Override
+    public void render(RenderGameOverlayEvent event) {
+        FontRenderer renderer = Minecraft.getMinecraft().fontRenderer;
+        PlayerDataHandler data = PlayerCapabilityProvider.getPlayerData(Minecraft.getMinecraft().player);
+        if(data != null && data.conversation != null && !data.conversation.isFinished()){
+            String message = data.conversation.getCurrentLine().substring(0, data.conversation.getCharCount());
+            String name = data.conversation.getEntityName();
+            if(data.conversation.getEntityTalkingNameChanged() != null) name = data.conversation.getEntityTalkingNameChanged();
+
+            int color1 = -4684277;
+            int color2 = 0;
+            GuiUtils.drawHorizontalGradientRect(getX(event) - 16, getY(event) - 4, getX(event) + width / 2, getY(event) + height + 4, color2, color1, 0);
+            //GuiUtils.drawHorizontalGradientRect(getX(event), getY(event) - 4, getX(event) + width, getY(event) + height + 4, color1, color1, 0);
+            GuiUtils.drawHorizontalGradientRect(getX(event) + width / 2, getY(event) - 4, getX(event) + width + 16, getY(event) + height + 4, color1, color2, 0);
+
+            StringBuilder t = new StringBuilder();
+            int y = 0;
+            for(int i=0; i<message.length(); i++){
+                char c = message.charAt(i);
+                boolean dy = false;
+                if(c == '|'){
+                    dy = true;
+                }else if(renderer.getStringWidth(t.toString() + c) > width){
+                    dy = true;
+                    i--;
+                }
+                if(dy){
+                    renderer.drawStringWithShadow(t.toString(), getX(event), getY(event) + (y + 1) * renderer.FONT_HEIGHT, Integer.parseInt("ffffff", 16));
+                    y++;
+                    t = new StringBuilder();
+                }else{
+                    t.append(c);
+                }
+            }
+            if(t.length() > 0) renderer.drawStringWithShadow(t.toString(), getX(event), getY(event) + (y + 1) * renderer.FONT_HEIGHT, Integer.parseInt("ffffff", 16));
+            renderer.drawStringWithShadow(name, getX(event), getY(event), Integer.parseInt("00ff00", 16));
+        }
+    }
+
+}

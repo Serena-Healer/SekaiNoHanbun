@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "sekai_no_hanbun",
+    "name": "Sekai no Hanbun",
+    "description": "",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": [],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

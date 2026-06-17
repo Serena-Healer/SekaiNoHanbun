@@ -1,0 +1,54 @@
+package scellena.sekai_hanbun.proxy;
+
+import net.minecraft.block.Block;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.item.Item;
+import net.minecraft.world.World;
+import net.minecraftforge.client.event.ModelRegistryEvent;
+import net.minecraftforge.client.model.ModelLoader;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.client.FMLClientHandler;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.event.FMLConstructionEvent;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+import scellena.sekai_hanbun.client.ClientEventHandler;
+import scellena.sekai_hanbun.client.KeyHandler;
+import scellena.sekai_hanbun.client.gui.GameGuiComponentHandler;
+
+public class ClientProxy extends CommonProxy{
+
+
+    public void construct(FMLConstructionEvent event) {
+        super.construct(event);
+        MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    public void preinit(FMLPreInitializationEvent event) {
+        super.preinit(event);
+        MinecraftForge.EVENT_BUS.register(new KeyHandler());
+        MinecraftForge.EVENT_BUS.register(new ClientEventHandler());
+
+        ClientRegistry.registerKeyBinding(KeyHandler.DIALOGUE_PROCEED);
+
+        GameGuiComponentHandler.init();
+    }
+
+    public void init(FMLInitializationEvent event) {
+        super.init(event);
+    }
+
+    public void postinit(FMLPostInitializationEvent event) {
+        super.postinit(event);
+    }
+
+    @Override
+    public World getWorld() {
+        return FMLClientHandler.instance().getWorldClient();
+    }
+}
