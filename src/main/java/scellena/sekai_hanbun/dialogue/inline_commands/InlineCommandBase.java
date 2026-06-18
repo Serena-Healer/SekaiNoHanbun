@@ -29,4 +29,9 @@ public abstract class InlineCommandBase extends IForgeRegistryEntry.Impl<InlineC
     public String getName() {
         return name;
     }
+
+    public String getReplaceText(){
+        return "";
+    }
+
 }

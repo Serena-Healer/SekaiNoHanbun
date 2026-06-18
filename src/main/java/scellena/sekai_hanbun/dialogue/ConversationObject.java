@@ -97,7 +97,7 @@ public class ConversationObject {
                 if (actions.size() <= line) {
                     onEndConversation();
                 }else {
-                    String singleLine = actions.get(line);
+                    String singleLine = DialogueParser.interpretLine(actions.get(line));
                     if(singleLine.startsWith("!") && commandLineResolved){
                         String[] input = singleLine.substring(1).split(" ");
                         String command = input[0];
@@ -122,7 +122,7 @@ public class ConversationObject {
                         onEndConversation();
                         break;
                     } else {
-                        String singleLine = actions.get(line);
+                        String singleLine = DialogueParser.interpretLine(actions.get(line));
                         if(singleLine.startsWith("!")){
                             String[] input = singleLine.substring(1).split(" ");
                             String command = input[0];
@@ -158,7 +158,7 @@ public class ConversationObject {
                     onEndConversation();
                     return;
                 }
-                String singleLine = actions.get(line);
+                String singleLine = DialogueParser.interpretLine(actions.get(line));
                 if (singleLine.startsWith("!") && commandLineResolved) {
                     String[] input = singleLine.substring(1).split(" ");
                     String command = input[0];
@@ -192,8 +192,12 @@ public class ConversationObject {
                                 if(cmd.isSyncRequired()){
                                     pendPlayers();
                                 }
+                                if(cmd.getReplaceText().length() > 0){
+
+                                }
                             }
                         }
+
                         commandLineResolved = true;
                         break;
                     }
@@ -279,21 +283,21 @@ public class ConversationObject {
         if(isFinished()) return "";
         if(owner.getEntityWorld().isRemote){
             for(int i=line-1; i>=0; i--){
-                String string = actions.get(i);
+                String string = DialogueParser.interpretLine(actions.get(i));
                 if(!string.startsWith("!") && !string.startsWith("@") && !string.startsWith("#")){
                     return string;
                 }
             }
             return "";
         }
-        return actions.get(line);
+        return DialogueParser.interpretLine(actions.get(line));
     }
 
     @SideOnly(Side.CLIENT)
     public void onSkipButtonPress(){
         if(line == 0)return;
         if(isFinished()) return;
-        String singleLine = actions.get(line - 1);
+        String singleLine = DialogueParser.interpretLine(actions.get(line - 1));
         if(!singleLine.startsWith("!")){
             int length = singleLine.length();
             if(length <= charCount){

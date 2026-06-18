@@ -1,13 +1,17 @@
 package scellena.sekai_hanbun.dialogue;
 
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ModContainer;
 import net.minecraftforge.fml.relauncher.FMLLaunchHandler;
+import net.minecraftforge.fml.relauncher.Side;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import scala.actors.threadpool.Arrays;
 import scellena.sekai_hanbun.Confiance5th;
+import scellena.sekai_hanbun.events.InlineVariableEvent;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -77,8 +81,26 @@ public class DialogueParser {
         }
     }
 
+    public static String interpretLine(String text){
+        StringBuilder builder = new StringBuilder();
+        for(int i=0; i<text.length(); i++){
+            if(FMLCommonHandler.instance().getSide() == Side.CLIENT && text.substring(i).startsWith("{") && text.substring(i).contains("}")){
+                int bracketEndsAt = text.substring(i).indexOf("}");
+                String key = text.substring(i + 1, i + bracketEndsAt);
+                InlineVariableEvent event = new InlineVariableEvent(null, key, null);
+                MinecraftForge.EVENT_BUS.post(event);
+                String value = event.getValue();
+                builder.append(value);
+                i += bracketEndsAt;
+            }else{
+                builder.append(text.charAt(i));
+            }
+        }
+        return builder.toString();
+    }
+
     public static List<String> interpretText(String text){
-        return Arrays.asList(text.split(SPLIT_KEY));
+        return Arrays.asList(text.toString().split(SPLIT_KEY));
     }
 
 }
