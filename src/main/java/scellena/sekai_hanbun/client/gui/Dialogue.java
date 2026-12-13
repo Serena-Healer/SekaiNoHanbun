@@ -24,7 +24,7 @@ public class Dialogue extends GameGuiComponent {
     public void render(RenderGameOverlayEvent event) {
         FontRenderer renderer = Minecraft.getMinecraft().fontRenderer;
         PlayerDataHandler data = PlayerCapabilityProvider.getPlayerData(Minecraft.getMinecraft().player);
-        if(data != null && data.conversation != null && !data.conversation.isFinished()){
+        if(data != null && data.conversation != null && !data.conversation.isFinished() && data.conversation.getDisplayFlag()){
             String message = data.conversation.getCurrentLine().substring(0, data.conversation.getCharCount());
             String name = data.conversation.getEntityName();
             if(data.conversation.getEntityTalkingNameChanged() != null) name = data.conversation.getEntityTalkingNameChanged();

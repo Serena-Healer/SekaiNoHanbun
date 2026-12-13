@@ -15,7 +15,7 @@ public abstract class InlineCommandBase extends IForgeRegistryEntry.Impl<InlineC
     }
 
     public abstract void run(ConversationObject object, String[] args);
-    public abstract void onTick(ConversationObject object, String[] args);
+    public abstract void onTick(ConversationObject object);
 
     public boolean isSyncRequired() {
         return syncRequired;

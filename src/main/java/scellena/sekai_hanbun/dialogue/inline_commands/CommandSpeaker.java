@@ -1,11 +1,6 @@
 package scellena.sekai_hanbun.dialogue.inline_commands;
 
-import net.minecraftforge.fml.client.FMLClientHandler;
-import scellena.sekai_hanbun.client.gui.DialogueSelectScreen;
 import scellena.sekai_hanbun.dialogue.ConversationObject;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class CommandSpeaker extends InlineCommandBase{
     public CommandSpeaker() {
@@ -24,7 +19,7 @@ public class CommandSpeaker extends InlineCommandBase{
     }
 
     @Override
-    public void onTick(ConversationObject object, String[] args) {
+    public void onTick(ConversationObject object) {
 
     }
 }

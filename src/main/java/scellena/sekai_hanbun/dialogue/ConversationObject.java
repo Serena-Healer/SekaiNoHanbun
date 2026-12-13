@@ -9,6 +9,7 @@ import net.minecraft.util.text.translation.I18n;
 import net.minecraftforge.fml.client.FMLClientHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import scellena.sekai_hanbun.SekaiNoHanbun;
 import scellena.sekai_hanbun.dialogue.inline_commands.InlineCommandBase;
 import scellena.sekai_hanbun.dialogue.inline_commands.InlineCommandRegistry;
 import scellena.sekai_hanbun.network.CPackets.CConversationReadyPacket;
@@ -19,6 +20,7 @@ import scellena.sekai_hanbun.client.gui.DialogueSelectScreen;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
 
 /**
  * NPCとの会話を処理するオブジェクト。
@@ -38,12 +40,14 @@ public class ConversationObject {
     public List<String> actions = new ArrayList<>();
     int tick = 1;
     int line = 0;
+    public int delayTick = 0;
     SoundEvent event;
     float pitch;
 
     int charCount = 0;
     boolean clientPendingFlag = false;
     boolean stop = false;
+    boolean displayFlag = true;
 
     List<EntityPlayer> pending = new ArrayList<>();
     public List<EntityPlayer> allPlayers = new ArrayList<>();
@@ -90,6 +94,9 @@ public class ConversationObject {
     public void onTick(){
         if(isFinished())return;
 
+        for (InlineCommandBase cmd : InlineCommandRegistry.REGISTRY) {
+            cmd.onTick(this);
+        }
         //サーバー処理
         if(!owner.getEntityWorld().isRemote){
             if(!pending() && !isWaitingSelection) {
@@ -99,6 +106,7 @@ public class ConversationObject {
                 }else {
                     String singleLine = DialogueParser.interpretLine(actions.get(line));
                     if(singleLine.startsWith("!") && commandLineResolved){
+                        SekaiNoHanbun.LOGGER.log(Level.INFO, "Server command exexuted: " + singleLine + " (" + line + ")");
                         String[] input = singleLine.substring(1).split(" ");
                         String command = input[0];
                         String[] args = new String[input.length - 1];
@@ -112,6 +120,7 @@ public class ConversationObject {
                             }
                         }
                         line++;
+                        SekaiNoHanbun.LOGGER.log(Level.INFO, "Line number is now " + line + " (step 1)");
                         commandLineResolved = false;
                     }
                 }
@@ -123,6 +132,7 @@ public class ConversationObject {
                         break;
                     } else {
                         String singleLine = DialogueParser.interpretLine(actions.get(line));
+                        SekaiNoHanbun.LOGGER.log(Level.INFO, "Line number is now " + line + " (step 2)");
                         if(singleLine.startsWith("!")){
                             String[] input = singleLine.substring(1).split(" ");
                             String command = input[0];
@@ -160,6 +170,7 @@ public class ConversationObject {
                 }
                 String singleLine = DialogueParser.interpretLine(actions.get(line));
                 if (singleLine.startsWith("!") && commandLineResolved) {
+                    SekaiNoHanbun.LOGGER.log(Level.INFO, "Client command executed: " + singleLine);
                     String[] input = singleLine.substring(1).split(" ");
                     String command = input[0];
                     String[] args = new String[input.length - 1];
@@ -172,12 +183,14 @@ public class ConversationObject {
                         }
                     }
                     line++;
+                    SekaiNoHanbun.LOGGER.log(Level.INFO, "Client: Line number is now " + line + " (step 1)");
                     commandLineResolved = false;
                 }
                 if(stop) break;
                 if(actions.size() <= line){
                     onEndConversation();
                 }else{
+                    singleLine = DialogueParser.interpretLine(actions.get(line));
                     //コマンド
                     if(singleLine.startsWith("!")) {
                         String[] input = singleLine.substring(1).split(" ");
@@ -190,10 +203,8 @@ public class ConversationObject {
                         for(InlineCommandBase cmd : InlineCommandRegistry.REGISTRY){
                             if(cmd.getName().equals(command)){
                                 if(cmd.isSyncRequired()){
+                                    SekaiNoHanbun.LOGGER.log(Level.INFO, "Client: command pending from " + singleLine + " (" + line + ")");
                                     pendPlayers();
-                                }
-                                if(cmd.getReplaceText().length() > 0){
-
                                 }
                             }
                         }
@@ -206,6 +217,7 @@ public class ConversationObject {
                         //なにもしない
                         commandLineResolved = false;
                         line++;
+                        SekaiNoHanbun.LOGGER.log(Level.INFO, "Client: Line number is now " + line + " (step 2)");
                     }
                     //通常文
                     else{
@@ -214,6 +226,7 @@ public class ConversationObject {
                         Minecraft.getMinecraft().player.playSound(event, 1, pitch);
                         commandLineResolved = false;
                         line++;
+                        SekaiNoHanbun.LOGGER.log(Level.INFO, "Client: Line number is now " + line + " (step 2)");
                     }
                 }
             }
@@ -221,11 +234,11 @@ public class ConversationObject {
     }
 
     public void goTo(String label){
-        pending.clear();
         //line++;
         for(int i=0; i<actions.size(); i++){
             if(actions.get(i).equals("@" + label)){
                 line = i;
+                SekaiNoHanbun.LOGGER.log(Level.INFO, "Line number is now " + line);
             }
         }
         skip();
@@ -235,7 +248,7 @@ public class ConversationObject {
         tick = 0;
         resume();
         clientPendingFlag = false;
-        onTick();
+        //onTick();
     }
 
     public void onRightClickEntity(){
@@ -244,15 +257,22 @@ public class ConversationObject {
 
     public void finish(){
         isFinished = true;
+        SekaiNoHanbun.LOGGER.log(Level.INFO, "Finish flag on " + (owner.getEntityWorld().isRemote ? "Client" : "Server"));
     }
 
     public boolean isFinished(){
         return isFinished;
     }
 
+    public void removeAllPending(){
+        SekaiNoHanbun.LOGGER.log(Level.INFO, "Pending list all cleared!");
+        pending.clear();
+    }
     public void removePending(EntityPlayer player){
+        if(!pending()) return;
         pending.remove(player);
         if(!pending()){
+            SekaiNoHanbun.LOGGER.log(Level.INFO, "Pending list cleared!");
             for(EntityPlayer p1 : allPlayers){
                 PacketHandler.INSTANCE.sendTo(new CConversationReadyPacket(), (EntityPlayerMP) p1);
             }
@@ -270,12 +290,14 @@ public class ConversationObject {
         //サーバー側ならレスポンスを待つ
         if(!owner.getEntityWorld().isRemote){
             pending = new ArrayList<>(allPlayers);
+            SekaiNoHanbun.LOGGER.log(Level.INFO, "Server: waiting response from " + pending);
         }
         //クライアント側ならレスポンスを送って待つ
         else{
             PacketHandler.INSTANCE.sendToServer(new SSyncConversationProgressPacket());
             pause();
             clientPendingFlag = true;
+            SekaiNoHanbun.LOGGER.log(Level.INFO, "Client: waiting response from server");
         }
     }
 
@@ -339,6 +361,23 @@ public class ConversationObject {
 
     public ConversationObject setEntityTalkingNameChanged(String entityTalkingNameChanged) {
         this.entityTalkingNameChanged = entityTalkingNameChanged;
+        return this;
+    }
+
+    /**
+     * Get current settings of visibility. / 現在の表示・非表示状態を取得する。
+     * @return true if it is visible / 表示中ならtrue
+     */
+    public boolean getDisplayFlag() {
+        return displayFlag;
+    }
+
+    /**
+     * Set visibility of the message box. / 会話ボックスの表示・非表示を切り替える。
+     * @param displayFlag true if visible / 表示→true
+     */
+    public ConversationObject setDisplayFlag(boolean displayFlag) {
+        this.displayFlag = displayFlag;
         return this;
     }
 }

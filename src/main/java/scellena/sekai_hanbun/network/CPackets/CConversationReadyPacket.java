@@ -5,11 +5,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+import scellena.sekai_hanbun.SekaiNoHanbun;
 import scellena.sekai_hanbun.data.player.PlayerCapabilityProvider;
 import scellena.sekai_hanbun.data.player.PlayerDataHandler;
 import scellena.sekai_hanbun.client.gui.DialogueSelectScreen;
 
 import java.nio.charset.Charset;
+import java.util.logging.Level;
 
 public class CConversationReadyPacket implements IMessage {
 
@@ -41,6 +43,7 @@ public class CConversationReadyPacket implements IMessage {
                 public void run() {
                     PlayerDataHandler data = PlayerCapabilityProvider.getPlayerData(Minecraft.getMinecraft().player);
                     if(data != null && data.conversation != null) {
+                        SekaiNoHanbun.LOGGER.log(Level.INFO, "Client: server issued ready!");
                         if(message.label.length() > 0){
                             data.conversation.goTo(message.label);
                         }else {

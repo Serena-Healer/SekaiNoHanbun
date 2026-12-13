@@ -3,23 +3,19 @@ package scellena.sekai_hanbun.events.handler;
 import com.google.common.base.Predicates;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import scellena.sekai_hanbun.Confiance5th;
+import scellena.sekai_hanbun.SekaiNoHanbun;
 import scellena.sekai_hanbun.data.entity.EntityCapabilityProvider;
 import scellena.sekai_hanbun.data.entity.EntityDataHandler;
 import scellena.sekai_hanbun.data.player.PlayerCapabilityProvider;
 import scellena.sekai_hanbun.data.player.PlayerDataHandler;
 import scellena.sekai_hanbun.data.world.WorldDataHandler;
 import scellena.sekai_hanbun.dialogue.StoryHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class CapabilityEventHandler {
 
@@ -28,9 +24,9 @@ public class CapabilityEventHandler {
         Entity entity = event.getObject();
         if(entity != null){
             if(entity instanceof EntityPlayer) {
-                event.addCapability(new ResourceLocation(Confiance5th.MOD_ID, "LightSpiritRPG_player"), new PlayerCapabilityProvider());
+                event.addCapability(new ResourceLocation(SekaiNoHanbun.MOD_ID, "LightSpiritRPG_player"), new PlayerCapabilityProvider());
             }
-            event.addCapability(new ResourceLocation(Confiance5th.MOD_ID, "LightSpiritRPG_entity"), new EntityCapabilityProvider());
+            event.addCapability(new ResourceLocation(SekaiNoHanbun.MOD_ID, "LightSpiritRPG_entity"), new EntityCapabilityProvider());
         }
     }
 
@@ -39,7 +35,6 @@ public class CapabilityEventHandler {
         PlayerDataHandler dataOld = PlayerCapabilityProvider.getPlayerData(event.getOriginal());
         PlayerDataHandler dataNew = PlayerCapabilityProvider.getPlayerData(event.getEntityPlayer());
         dataNew.readNBT(dataOld.getNBT());
-        event.getEntityPlayer().heal(200000);
     }
 
     @SubscribeEvent

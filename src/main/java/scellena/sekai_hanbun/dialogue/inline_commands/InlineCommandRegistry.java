@@ -14,6 +14,7 @@ public class InlineCommandRegistry {
         REGISTRY.register(new CommandGoto());
         REGISTRY.register(new CommandEnd());
         REGISTRY.register(new CommandSpeaker());
+        REGISTRY.register(new CommandWait());
     }
 
 }

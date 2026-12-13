@@ -4,7 +4,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapStorage;
 import net.minecraft.world.storage.WorldSavedData;
-import scellena.sekai_hanbun.Confiance5th;
+import scellena.sekai_hanbun.SekaiNoHanbun;
 import scellena.sekai_hanbun.network.CPackets.WorldDataSyncPacket;
 import scellena.sekai_hanbun.network.PacketHandler;
 
@@ -15,7 +15,7 @@ public class WorldDataHandler extends WorldSavedData {
 
     public int dimensionQualified = -1;
     public Map<Integer, Integer> namedKills = new HashMap<>();
-    public static String KEY = Confiance5th.MOD_ID + "_data";
+    public static String KEY = SekaiNoHanbun.MOD_ID + "_data";
     public static WorldDataHandler instance;
 
     public Map<String, Integer> kills = new HashMap<>();

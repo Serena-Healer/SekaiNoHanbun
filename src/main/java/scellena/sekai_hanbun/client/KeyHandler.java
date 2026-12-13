@@ -9,14 +9,14 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import org.lwjgl.input.Keyboard;
-import scellena.sekai_hanbun.Confiance5th;
+import scellena.sekai_hanbun.SekaiNoHanbun;
 import scellena.sekai_hanbun.data.player.PlayerCapabilityProvider;
 import scellena.sekai_hanbun.data.player.PlayerDataHandler;
 
 @SideOnly(Side.CLIENT)
 public class KeyHandler {
 
-    public static final KeyBinding DIALOGUE_PROCEED = new KeyBinding("key.dialogue", Keyboard.KEY_LSHIFT,"key.categories." + Confiance5th.MOD_ID);
+    public static final KeyBinding DIALOGUE_PROCEED = new KeyBinding("key.sekai_no_hanbun.dialogue", Keyboard.KEY_RETURN,"key.categories." + SekaiNoHanbun.MOD_ID);
 
     @SubscribeEvent
     public void tickEvent(TickEvent.PlayerTickEvent e) {

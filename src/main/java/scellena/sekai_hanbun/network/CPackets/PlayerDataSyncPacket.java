@@ -12,7 +12,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import scellena.sekai_hanbun.Confiance5th;
+import scellena.sekai_hanbun.SekaiNoHanbun;
 import scellena.sekai_hanbun.data.player.PlayerCapabilityProvider;
 import scellena.sekai_hanbun.data.player.PlayerDataHandler;
 
@@ -57,7 +57,7 @@ public class PlayerDataSyncPacket implements IMessage {
             Minecraft.getMinecraft().addScheduledTask(new Runnable() {
                 @Override
                 public void run() {
-                    World world = Confiance5th.proxy.getWorld();
+                    World world = SekaiNoHanbun.proxy.getWorld();
                     if (world == null || !world.isRemote)
                         return;
                     Entity entity = world.getEntityByID(message.entityId);

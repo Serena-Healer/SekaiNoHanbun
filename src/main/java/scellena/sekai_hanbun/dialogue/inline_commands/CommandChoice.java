@@ -27,7 +27,7 @@ public class CommandChoice extends InlineCommandBase{
     }
 
     @Override
-    public void onTick(ConversationObject object, String[] args) {
+    public void onTick(ConversationObject object) {
 
     }
 }

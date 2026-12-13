@@ -6,15 +6,8 @@ import net.minecraft.command.ICommandManager;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.Entity;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.client.FMLClientHandler;
-import net.minecraftforge.fml.server.FMLServerHandler;
-import scellena.sekai_hanbun.client.gui.DialogueSelectScreen;
 import scellena.sekai_hanbun.dialogue.ConversationObject;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class CommandRunMCCommand extends InlineCommandBase{
     public CommandRunMCCommand() {
@@ -53,7 +46,7 @@ public class CommandRunMCCommand extends InlineCommandBase{
     }
 
     @Override
-    public void onTick(ConversationObject object, String[] args) {
+    public void onTick(ConversationObject object) {
 
     }
 }

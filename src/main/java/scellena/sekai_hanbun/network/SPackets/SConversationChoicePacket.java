@@ -8,7 +8,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
-import scellena.sekai_hanbun.Confiance5th;
+import scellena.sekai_hanbun.SekaiNoHanbun;
 import scellena.sekai_hanbun.data.player.PlayerCapabilityProvider;
 import scellena.sekai_hanbun.data.player.PlayerDataHandler;
 import scellena.sekai_hanbun.network.CPackets.CConversationReadyPacket;
@@ -43,12 +43,13 @@ public class SConversationChoicePacket implements IMessage {
             ctx.getServerHandler().player.getServerWorld().addScheduledTask(new Runnable() {
                 @Override
                 public void run() {
-                    World world = Confiance5th.proxy.getWorld();
+                    World world = SekaiNoHanbun.proxy.getWorld();
                     if (world == null || ctx.side == Side.CLIENT)
                         return;
                     EntityPlayer player = ctx.getServerHandler().player;
                     PlayerDataHandler data = PlayerCapabilityProvider.getPlayerData(player);
                     if(data.conversation != null){
+                        data.conversation.removeAllPending();
                         data.conversation.goTo(message.key);
                         for(EntityPlayer p1 : data.conversation.allPlayers){
                             PacketHandler.INSTANCE.sendTo(new CConversationReadyPacket(message.key), (EntityPlayerMP) p1);

@@ -10,7 +10,7 @@ import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import scala.actors.threadpool.Arrays;
-import scellena.sekai_hanbun.Confiance5th;
+import scellena.sekai_hanbun.SekaiNoHanbun;
 import scellena.sekai_hanbun.events.InlineVariableEvent;
 
 import java.io.ByteArrayInputStream;
@@ -31,7 +31,7 @@ public class DialogueParser {
     public static List<String> loadDialogueFile(String key)
     {
         key = key.replace(".", "/");
-        if(!key.contains(":")) key = Confiance5th.MOD_ID + ":" + key;
+        if(!key.contains(":")) key = SekaiNoHanbun.MOD_ID + ":" + key;
 
         try
         {

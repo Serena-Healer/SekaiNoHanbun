@@ -13,7 +13,7 @@ public class CommandGoto extends InlineCommandBase{
     }
 
     @Override
-    public void onTick(ConversationObject object, String[] args) {
+    public void onTick(ConversationObject object) {
 
     }
 }

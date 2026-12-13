@@ -22,7 +22,6 @@ public class StoryHelper {
             data.conversation.onRightClickEntity();
         }else {
             String TOKEN_CONVERSATION = "conversation=";
-            String TOKEN_QUEST = "quest=";
             target.getTags().forEach(tag -> {
                 if (tag.contains(TOKEN_CONVERSATION)) {
                     String name = tag.substring(TOKEN_CONVERSATION.length());
