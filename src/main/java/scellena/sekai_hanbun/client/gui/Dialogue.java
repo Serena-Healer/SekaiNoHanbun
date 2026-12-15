@@ -27,7 +27,7 @@ public class Dialogue extends GameGuiComponent {
         if(data != null && data.conversation != null && !data.conversation.isFinished() && data.conversation.getDisplayFlag()){
             String message = data.conversation.getCurrentLine();
             String name = data.conversation.getEntityName();
-            if(data.conversation.getEntityTalkingNameChanged() != null) name = data.conversation.getEntityTalkingNameChanged();
+            if(data.conversation.getDisplayedEntityTalkingName() != null) name = data.conversation.getDisplayedEntityTalkingName();
 
             int color1 = -4684277;
             int color2 = 0;

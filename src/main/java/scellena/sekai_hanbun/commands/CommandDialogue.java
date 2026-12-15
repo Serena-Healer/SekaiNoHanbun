@@ -8,6 +8,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import scellena.sekai_hanbun.data.player.PlayerCapabilityProvider;
 import scellena.sekai_hanbun.data.player.PlayerDataHandler;
@@ -38,8 +39,7 @@ public class CommandDialogue extends CommandBase {
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) throws CommandException {
         String t = buildString(args, 2);
-        t = t.replace("|", DialogueParser.SPLIT_KEY);
-        List<String> dialogue = DialogueParser.interpretText(t);
+        List<String> dialogue;
         List<Entity> target = getEntityList(server, sender, args[0]);
         Entity speaker;
         if(args[1].equals("none")){
@@ -47,12 +47,21 @@ public class CommandDialogue extends CommandBase {
         }else{
             speaker = getEntity(server, sender, args[1]);
         }
-        ConversationObject serverObject = new ConversationObject((EntityPlayer) target.get(0), dialogue, speaker == null ? "" : speaker.getName(), 200000, SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1);
+        ConversationObject serverObject;
+        boolean isRawText = false;
+        if(t.split(":").length == 2 && !(t.startsWith("*"))){
+            serverObject = new ConversationObject((EntityPlayer) target.get(0), t, speaker == null ? "" : speaker.getName(), 200000, SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1);
+        }else {
+            t = t.replace("|", DialogueParser.SPLIT_KEY);
+            dialogue = DialogueParser.interpretText(t);
+            serverObject = new ConversationObject((EntityPlayer) target.get(0), dialogue, speaker == null ? "" : speaker.getName(), 200000, SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1);
+            isRawText = true;
+        }
         for(Entity entity : target){
             if(entity instanceof EntityPlayer){
                 PlayerDataHandler data = PlayerCapabilityProvider.getPlayerData(entity);
                 data.conversation = serverObject;
-                PacketHandler.INSTANCE.sendTo(new CConversationTextPacket(t, (speaker == null ? -1 : speaker.getEntityId()), true), (EntityPlayerMP) entity);
+                PacketHandler.INSTANCE.sendTo(new CConversationTextPacket(t, (speaker == null ? -1 : speaker.getEntityId()), isRawText), (EntityPlayerMP) entity);
             }
         }
     }

@@ -6,7 +6,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.text.translation.I18n;
-import net.minecraftforge.fml.client.FMLClientHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import scellena.sekai_hanbun.SekaiNoHanbun;
@@ -16,7 +15,6 @@ import scellena.sekai_hanbun.network.CPackets.CConversationReadyPacket;
 import scellena.sekai_hanbun.network.PacketHandler;
 import scellena.sekai_hanbun.network.SPackets.SSyncConversationProgressPacket;
 import scellena.sekai_hanbun.util.Utilities;
-import scellena.sekai_hanbun.client.gui.DialogueSelectScreen;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +31,7 @@ public class ConversationObject {
     Entity talkingEntity;
     String entityTalkingName;
     String entityTalkingNameChanged;
+    String entityTalkingNameTemporal = null;
     boolean isFinished = false;
     boolean isWaitingSelection = false;
     boolean commandLineResolved = false;
@@ -104,7 +103,7 @@ public class ConversationObject {
                 if (actions.size() <= line) {
                     onEndConversation();
                 }else {
-                    String singleLine = DialogueParser.interpretLine(actions.get(line));
+                    String singleLine = DialogueParser.interpretLine(this, actions.get(line));
                     if(singleLine.startsWith("!") && commandLineResolved){
                         SekaiNoHanbun.LOGGER.log(Level.INFO, "Server command exexuted: " + singleLine + " (" + line + ")");
                         String[] input = singleLine.substring(1).split(" ");
@@ -131,7 +130,7 @@ public class ConversationObject {
                         onEndConversation();
                         break;
                     } else {
-                        String singleLine = DialogueParser.interpretLine(actions.get(line));
+                        String singleLine = DialogueParser.interpretLine(this, actions.get(line));
                         SekaiNoHanbun.LOGGER.log(Level.INFO, "Line number is now " + line + " (step 2)");
                         if(singleLine.startsWith("!")){
                             String[] input = singleLine.substring(1).split(" ");
@@ -168,7 +167,7 @@ public class ConversationObject {
                     onEndConversation();
                     return;
                 }
-                String singleLine = DialogueParser.interpretLine(actions.get(line));
+                String singleLine = DialogueParser.interpretLine(this, actions.get(line));
                 if (singleLine.startsWith("!") && commandLineResolved) {
                     SekaiNoHanbun.LOGGER.log(Level.INFO, "Client command executed: " + singleLine);
                     String[] input = singleLine.substring(1).split(" ");
@@ -190,7 +189,7 @@ public class ConversationObject {
                 if(actions.size() <= line){
                     onEndConversation();
                 }else{
-                    singleLine = DialogueParser.interpretLine(actions.get(line));
+                    singleLine = DialogueParser.interpretLine(this, actions.get(line));
                     //コマンド
                     if(singleLine.startsWith("!")) {
                         String[] input = singleLine.substring(1).split(" ");
@@ -221,6 +220,15 @@ public class ConversationObject {
                     }
                     //通常文
                     else{
+                        if(singleLine.startsWith("*")){
+                            if(singleLine.startsWith("*:")){
+                                entityTalkingNameTemporal = "";
+                            }else {
+                                entityTalkingNameTemporal = singleLine.split(":")[0].substring(1);
+                            }
+                        }else{
+                            entityTalkingNameTemporal = null;
+                        }
                         tick = speed;
                         charCount = 0;
                         if(event != null)
@@ -306,21 +314,24 @@ public class ConversationObject {
         if(isFinished()) return "";
         if(owner.getEntityWorld().isRemote){
             for(int i=line-1; i>=0; i--){
-                String string = DialogueParser.interpretLine(actions.get(i));
+                String string = DialogueParser.interpretLine(this, actions.get(i));
+                if(string.startsWith("*")){
+                    return string.substring(string.split(":")[0].length() + 1);
+                }
                 if(!string.startsWith("!") && !string.startsWith("@") && !string.startsWith("#")){
                     return string;
                 }
             }
             return "";
         }
-        return DialogueParser.interpretLine(actions.get(line));
+        return DialogueParser.interpretLine(this, actions.get(line));
     }
 
     @SideOnly(Side.CLIENT)
     public void onSkipButtonPress(){
         if(line == 0)return;
         if(isFinished()) return;
-        String singleLine = DialogueParser.interpretLine(actions.get(line - 1));
+        String singleLine = DialogueParser.interpretLine(this, actions.get(line - 1));
         if(!singleLine.startsWith("!")){
             int length = singleLine.length();
             if(length <= charCount){
@@ -356,7 +367,12 @@ public class ConversationObject {
         return owner;
     }
 
-    public String getEntityTalkingNameChanged() {
+    public Entity getTalkingEntity() {
+        return talkingEntity;
+    }
+
+    public String getDisplayedEntityTalkingName() {
+        if(entityTalkingNameTemporal != null) return entityTalkingNameTemporal;
         return entityTalkingNameChanged;
     }
 

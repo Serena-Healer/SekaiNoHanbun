@@ -81,13 +81,13 @@ public class DialogueParser {
         }
     }
 
-    public static String interpretLine(String text){
+    public static String interpretLine(ConversationObject obj, String text){
         StringBuilder builder = new StringBuilder();
         for(int i=0; i<text.length(); i++){
             if(FMLCommonHandler.instance().getSide() == Side.CLIENT && text.substring(i).startsWith("{") && text.substring(i).contains("}")){
                 int bracketEndsAt = text.substring(i).indexOf("}");
                 String key = text.substring(i + 1, i + bracketEndsAt);
-                InlineVariableEvent event = new InlineVariableEvent(null, key, null);
+                InlineVariableEvent event = new InlineVariableEvent(obj.getOwner(), key, null);
                 MinecraftForge.EVENT_BUS.post(event);
                 String value = event.getValue();
                 builder.append(value);

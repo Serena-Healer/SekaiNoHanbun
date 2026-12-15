@@ -23,6 +23,7 @@ import scellena.sekai_hanbun.data.player.PlayerDataHandler;
 import scellena.sekai_hanbun.dialogue.inline_commands.InlineCommandBase;
 import scellena.sekai_hanbun.dialogue.inline_commands.InlineCommandRegistry;
 import scellena.sekai_hanbun.events.handler.CapabilityEventHandler;
+import scellena.sekai_hanbun.events.handler.DefaultInlineValiableHandler;
 import scellena.sekai_hanbun.network.PacketHandler;
 import scellena.sekai_hanbun.util.OreDict;
 import scellena.sekai_hanbun.util.SoundsHandler;
@@ -31,6 +32,7 @@ public abstract class CommonProxy {
 
     public void construct(FMLConstructionEvent event){
         MinecraftForge.EVENT_BUS.register(new CapabilityEventHandler());
+        MinecraftForge.EVENT_BUS.register(new DefaultInlineValiableHandler());
     }
 
     public void preinit(FMLPreInitializationEvent event) {
