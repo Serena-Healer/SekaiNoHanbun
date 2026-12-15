@@ -25,7 +25,7 @@ public class Dialogue extends GameGuiComponent {
         FontRenderer renderer = Minecraft.getMinecraft().fontRenderer;
         PlayerDataHandler data = PlayerCapabilityProvider.getPlayerData(Minecraft.getMinecraft().player);
         if(data != null && data.conversation != null && !data.conversation.isFinished() && data.conversation.getDisplayFlag()){
-            String message = data.conversation.getCurrentLine().substring(0, data.conversation.getCharCount());
+            String message = data.conversation.getCurrentLine();
             String name = data.conversation.getEntityName();
             if(data.conversation.getEntityTalkingNameChanged() != null) name = data.conversation.getEntityTalkingNameChanged();
 
@@ -44,17 +44,25 @@ public class Dialogue extends GameGuiComponent {
                     dy = true;
                 }else if(renderer.getStringWidth(t.toString() + c) > width){
                     dy = true;
+                    for(int j=0; j<t.length(); j++){
+                        if(t.toString().charAt(t.length() - j - 1) != ' ') continue;
+                        t.replace(t.length() - j - 1, t.length(), "");
+                        i -= j;
+                        break;
+                    }
                     i--;
                 }
-                if(dy){
-                    renderer.drawStringWithShadow(t.toString(), getX(event), getY(event) + (y + 1) * renderer.FONT_HEIGHT, Integer.parseInt("ffffff", 16));
+                if(dy || i == message.length() - 1){
+                    if(!dy) t.append(c);
+                    if((i - t.length()) <= data.conversation.getCharCount()){
+                        renderer.drawStringWithShadow(t.substring(0, Math.min(data.conversation.getCharCount() - (i - t.length()) + 2, t.length())), getX(event), getY(event) + (y + 1) * renderer.FONT_HEIGHT, Integer.parseInt("ffffff", 16));
+                    }
                     y++;
                     t = new StringBuilder();
                 }else{
                     t.append(c);
                 }
             }
-            if(t.length() > 0) renderer.drawStringWithShadow(t.toString(), getX(event), getY(event) + (y + 1) * renderer.FONT_HEIGHT, Integer.parseInt("ffffff", 16));
             renderer.drawStringWithShadow(name, getX(event), getY(event), Integer.parseInt("00ff00", 16));
         }
     }

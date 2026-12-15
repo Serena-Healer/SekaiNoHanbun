@@ -223,7 +223,8 @@ public class ConversationObject {
                     else{
                         tick = speed;
                         charCount = 0;
-                        Minecraft.getMinecraft().player.playSound(event, 1, pitch);
+                        if(event != null)
+                            Minecraft.getMinecraft().player.playSound(event, 1, pitch);
                         commandLineResolved = false;
                         line++;
                         SekaiNoHanbun.LOGGER.log(Level.INFO, "Client: Line number is now " + line + " (step 2)");
