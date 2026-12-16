@@ -100,7 +100,7 @@ public class DialogueParser {
     }
 
     public static List<String> interpretText(String text){
-        return Arrays.asList(text.toString().split(SPLIT_KEY));
+        return Arrays.asList(text.toString().split(SPLIT_KEY + "|\\n"));
     }
 
 }

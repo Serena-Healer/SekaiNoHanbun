@@ -10,6 +10,7 @@ public class InlineCommandRegistry {
 
     public static void init(){
         REGISTRY.register(new CommandRunMCCommand());
+        REGISTRY.register(new CommandRunMCCommandPlayer());
         REGISTRY.register(new CommandChoice());
         REGISTRY.register(new CommandGoto());
         REGISTRY.register(new CommandEnd());

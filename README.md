@@ -66,7 +66,7 @@ NPCなどの会話文をModのリソースとして作成し、Minecraft内で�
 ### Installation
 
 - For the command block use, just add this mod like others.
-  - Put the .jar file `mods` directory of your game file.
+  - Put the .jar file in `mods` directory of your game file.
   - You have to install on both server and client.
 - For the modding use, add this mod as dependency.
 

@@ -16,10 +16,10 @@ public class CommandRunMCCommand extends InlineCommandBase{
 
     @Override
     public void run(ConversationObject object, String[] args) {
-        World world = object.getOwner().world;
+        World world = object.getTalkingEntity().world;
         if(!world.isRemote){
             MinecraftServer server = world.getMinecraftServer();
-            Entity entity = object.getOwner();
+            Entity entity = object.getTalkingEntity();
             ICommandSender icommandsender = CommandSenderWrapper.create(entity).withSendCommandFeedback(server.worlds[0].getGameRules().getBoolean("commandBlockOutput"));
             ICommandManager icommandmanager = server.getCommandManager();
 
