@@ -32,7 +32,7 @@
 <h3 align="center">Sekai No Hanbun</h3>
 
   <p align="center">
-    A flexible library for displaying dialogues, for commanders, modders and modpack composers
+    A flexible library for displaying dialogues, for commande writers, modders and modpack composers
   </p>
   <img src="https://img.shields.io/badge/Minecraft%20Version-1.12.2-800000?style=for-the-badge">
   <img src="https://img.shields.io/badge/Mod Type-Forge-FF8000?style=for-the-badge">
@@ -53,8 +53,29 @@
 ## About The Project
 
 <!-- [![Product Name Screen Shot][product-screenshot]](https://example.com) -->
+This mod is a library to display texts as a RPG-like dialogue box in Minecraft.
+Compatible with command blocks and external mods.
+Texts can be created as a resource of mod, which is suitable for modpacks.
+
+
 NPCなどの会話文をModのリソースとして作成し、Minecraft内で会話文のダイアログボックスとともに表示するライブラリです。
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Usage
+
+### Installation
+
+- For the command block use, just add this mod like others.
+  - Put the .jar file `mods` directory of your game file.
+  - You have to install on both server and client.
+- For the modding use, add this mod as dependency.
+
+### Library usage
+- Using `/dialogue` command with in-game command blocks
+- Import the library and add dialogue text file in your mods 
+  - You can add custom variables or events happening during the talk
+
+About the format of the dialogue file, see <a href="https://github.com/Serena-Healer/SekaiNoHanbun/wiki">Github Wiki page</a>.
 
 <!-- LICENSE -->
 ## License

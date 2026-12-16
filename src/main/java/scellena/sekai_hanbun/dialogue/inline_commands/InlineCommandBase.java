@@ -21,17 +21,13 @@ public abstract class InlineCommandBase extends IForgeRegistryEntry.Impl<InlineC
         return syncRequired;
     }
 
-    public InlineCommandBase setSyncRequired(boolean syncRequired) {
+    public final InlineCommandBase setSyncRequired(boolean syncRequired) {
         this.syncRequired = syncRequired;
         return this;
     }
 
-    public String getName() {
+    public final String getName() {
         return name;
-    }
-
-    public String getReplaceText(){
-        return "";
     }
 
 }
