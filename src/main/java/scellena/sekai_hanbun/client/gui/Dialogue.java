@@ -40,7 +40,7 @@ public class Dialogue extends GameGuiComponent {
             for(int i=0; i<message.length(); i++){
                 char c = message.charAt(i);
                 boolean dy = false;
-                if(c == '|'){
+                if(c == '\\'){
                     dy = true;
                 }else if(renderer.getStringWidth(t.toString() + c) > width){
                     dy = true;
